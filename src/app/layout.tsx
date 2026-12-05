@@ -10,11 +10,10 @@ export const metadata: Metadata = {
   ...(process.env.ADMIN_URL ? { metadataBase: new URL(process.env.ADMIN_URL) } : {}),
   title: { default: "Pressiqa Admin", template: "%s · Pressiqa Admin" },
   robots: { index: false, follow: false },
-  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070a12",
+  themeColor: "#0b0b0f",
   colorScheme: "dark",
 };
 
