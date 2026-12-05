@@ -60,7 +60,6 @@ const nextConfig: NextConfig = {
     return [
       { source: "/api/v1/:path*/", destination: `${BACKEND_URL}/api/v1/:path*/` },
       { source: "/api/v1/:path*", destination: `${BACKEND_URL}/api/v1/:path*` },
-      { source: "/media/:path*/", destination: `${BACKEND_URL}/media/:path*/` },
       { source: "/media/:path*", destination: `${BACKEND_URL}/media/:path*` },
     ];
   },
