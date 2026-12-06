@@ -14,7 +14,34 @@ import { Badge, Button, Card, ErrorState, Notice, PageHeader, Skeleton, TextArea
 type Brand = { name: string; tagline: string | null; description: string | null; logoUrl: string | null; faviconUrl: string | null };
 type Office = { city: string; country: string; address: string };
 type TeamMember = { dept: string; name: string; role: string; email: string };
-type Contact = { email: string; phone: string | null; bookingUrl: string | null; offices: Office[]; team: TeamMember[] };
+type ContactStep = { title: string; text: string };
+type Contact = {
+  email: string;
+  phone: string | null;
+  bookingUrl: string | null;
+  offices: Office[];
+  team: TeamMember[];
+  steps: ContactStep[];
+  emailPrompt: string | null;
+  teamEyebrow: string | null;
+  teamTitle: string | null;
+  officesEyebrow: string | null;
+  officesTitle: string | null;
+};
+
+/** What the website shows when a contact page field was never saved (mirrors CONTACT_PAGE_DEFAULTS in the website). */
+const CONTACT_PAGE_DEFAULTS = {
+  steps: [
+    { title: "Tell us your goal", text: "A few lines about you and what you want coverage to achieve." },
+    { title: "Get a media plan", text: "We reply within one business day with outlets, angles, and next steps." },
+    { title: "Approve and go live", text: "You review and approve every piece of content before it is published." },
+  ],
+  emailPrompt: "Prefer email?",
+  teamEyebrow: "Our team",
+  teamTitle: "Talk to the right person directly",
+  officesEyebrow: "Offices",
+  officesTitle: "An international PR network with global reach",
+};
 type Social = { label: string; href: string }[];
 type Cta = { label: string; href: string; finalTitle: string | null; finalButton: string | null };
 type Footer = { text: string | null; copyright: string | null };
@@ -53,6 +80,13 @@ const NORMALIZE: { [K in Key]: (v: unknown) => Values[K] } = {
       bookingUrl: ns(o.bookingUrl),
       offices: arr(o.offices).map((x) => ({ city: s(obj(x).city), country: s(obj(x).country), address: s(obj(x).address) })),
       team: arr(o.team).map((x) => ({ dept: s(obj(x).dept), name: s(obj(x).name), role: s(obj(x).role), email: s(obj(x).email) })),
+      // Never saved → start from what the website shows today, so saving the card doesn't blank them.
+      steps: Array.isArray(o.steps) ? o.steps.map((x) => ({ title: s(obj(x).title), text: s(obj(x).text) })) : CONTACT_PAGE_DEFAULTS.steps.map((x) => ({ ...x })),
+      emailPrompt: ns(o.emailPrompt) ?? CONTACT_PAGE_DEFAULTS.emailPrompt,
+      teamEyebrow: ns(o.teamEyebrow) ?? CONTACT_PAGE_DEFAULTS.teamEyebrow,
+      teamTitle: ns(o.teamTitle) ?? CONTACT_PAGE_DEFAULTS.teamTitle,
+      officesEyebrow: ns(o.officesEyebrow) ?? CONTACT_PAGE_DEFAULTS.officesEyebrow,
+      officesTitle: ns(o.officesTitle) ?? CONTACT_PAGE_DEFAULTS.officesTitle,
     };
   },
   social: (v) => arr(v).map((x) => ({ label: s(obj(x).label), href: s(obj(x).href) })),
@@ -82,6 +116,7 @@ const CLEAN: Partial<{ [K in Key]: (v: Values[K]) => Values[K] }> = {
     ...v,
     offices: v.offices.filter((o) => o.city || o.country || o.address),
     team: v.team.filter((t) => t.dept || t.name || t.role || t.email),
+    steps: v.steps.filter((x) => x.title || x.text),
   }),
   social: (v) => v.filter((x) => x.label || x.href),
   stats: (v) => v.filter((x) => x.value || x.label),
@@ -90,7 +125,7 @@ const CLEAN: Partial<{ [K in Key]: (v: Values[K]) => Values[K] }> = {
 
 const META: { key: Key; title: string; description: string; privateOnly?: boolean }[] = [
   { key: "brand", title: "Brand", description: "Company name, tagline and logos." },
-  { key: "contact", title: "Contact", description: "Email, phone, booking link, offices and the team list on the contact page." },
+  { key: "contact", title: "Contact", description: "Email, phone, booking link, the contact page steps and headings, offices and the team list." },
   { key: "social", title: "Social links", description: "Profiles linked in the footer." },
   { key: "stats", title: "Headline stats", description: "Figures shown across the site. Only use numbers you can verify." },
   { key: "cta", title: "Call to action", description: "Primary button and the final CTA band at the bottom of pages." },
@@ -100,7 +135,7 @@ const META: { key: Key; title: string; description: string; privateOnly?: boolea
   { key: "notifications", title: "Lead notifications", description: "Who gets an email when a new lead arrives. Internal only, never public.", privateOnly: true },
 ];
 
-function Rows<T>({ label, rows, onChange, empty, render, addLabel }: { label: string; rows: T[]; onChange: (r: T[]) => void; empty: T; render: (row: T, set: (p: Partial<T>) => void, i: number) => ReactNode; addLabel: string }) {
+function Rows<T>({ label, rows, onChange, empty, render, addLabel, max }: { label: string; rows: T[]; onChange: (r: T[]) => void; empty: T; render: (row: T, set: (p: Partial<T>) => void, i: number) => ReactNode; addLabel: string; max?: number }) {
   return (
     <fieldset>
       <legend className="a-label">{label}</legend>
@@ -114,8 +149,8 @@ function Rows<T>({ label, rows, onChange, empty, render, addLabel }: { label: st
             </span>
           </div>
         ))}
-        <Button size="sm" icon="plus" onClick={() => onChange([...rows, { ...empty }])}>
-          {addLabel}
+        <Button size="sm" icon="plus" disabled={max !== undefined && rows.length >= max} onClick={() => onChange([...rows, { ...empty }])}>
+          {max !== undefined && rows.length >= max ? `${addLabel} (max ${max})` : addLabel}
         </Button>
       </div>
     </fieldset>
@@ -157,6 +192,33 @@ function KeyForm<K extends Key>({ k, value, set, err }: { k: K; value: Values[K]
             <TextInput label="Phone" value={v.phone ?? ""} maxLength={40} onChange={(e) => p({ phone: e.target.value || null })} error={err("phone")} />
             <TextInput label="Booking URL" value={v.bookingUrl ?? ""} onChange={(e) => p({ bookingUrl: e.target.value || null })} error={err("bookingUrl")} placeholder="https:// or /contact-us/#book" />
           </div>
+          <TextInput
+            label="Line before the email address"
+            value={v.emailPrompt ?? ""}
+            maxLength={120}
+            onChange={(e) => p({ emailPrompt: e.target.value || null })}
+            error={err("emailPrompt")}
+            hint={`Contact page, e.g. "${CONTACT_PAGE_DEFAULTS.emailPrompt}" Empty uses that default.`}
+          />
+          <Rows
+            label="Contact page steps"
+            addLabel="Add step"
+            max={6}
+            rows={v.steps}
+            empty={{ title: "", text: "" }}
+            onChange={(steps) => p({ steps })}
+            render={(r, sr, i) => (
+              <>
+                {cell("Step title", r.title, (x) => sr({ title: x }), { error: err(`steps.${i}.title`) })}
+                <div className="min-w-0 sm:col-span-1 lg:col-span-3">{cell("Step text", r.text, (x) => sr({ text: x }), { error: err(`steps.${i}.text`) })}</div>
+              </>
+            )}
+          />
+          <p className="-mt-3 text-[12.5px] text-muted">Shown under the contact page headline, numbered in this order. Remove every step to hide the list.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextInput label="Offices section label" value={v.officesEyebrow ?? ""} maxLength={60} onChange={(e) => p({ officesEyebrow: e.target.value || null })} error={err("officesEyebrow")} placeholder={CONTACT_PAGE_DEFAULTS.officesEyebrow} />
+            <TextInput label="Offices section heading" value={v.officesTitle ?? ""} maxLength={160} onChange={(e) => p({ officesTitle: e.target.value || null })} error={err("officesTitle")} placeholder={CONTACT_PAGE_DEFAULTS.officesTitle} />
+          </div>
           <Rows
             label="Offices"
             addLabel="Add office"
@@ -171,6 +233,10 @@ function KeyForm<K extends Key>({ k, value, set, err }: { k: K; value: Values[K]
               </>
             )}
           />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextInput label="Team section label" value={v.teamEyebrow ?? ""} maxLength={60} onChange={(e) => p({ teamEyebrow: e.target.value || null })} error={err("teamEyebrow")} placeholder={CONTACT_PAGE_DEFAULTS.teamEyebrow} />
+            <TextInput label="Team section heading" value={v.teamTitle ?? ""} maxLength={160} onChange={(e) => p({ teamTitle: e.target.value || null })} error={err("teamTitle")} placeholder={CONTACT_PAGE_DEFAULTS.teamTitle} />
+          </div>
           <Rows
             label="Team"
             addLabel="Add person"
