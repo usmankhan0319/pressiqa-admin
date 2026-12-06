@@ -8,7 +8,7 @@ const display = Instrument_Serif({ variable: "--font-display", subsets: ["latin"
 
 export const metadata: Metadata = {
   ...(process.env.ADMIN_URL ? { metadataBase: new URL(process.env.ADMIN_URL) } : {}),
-  title: { default: "Pressiqa Admin", template: "%s · Pressiqa Admin" },
+  title: { default: "Shehriqa Admin", template: "%s · Shehriqa Admin" },
   robots: { index: false, follow: false },
 };
 

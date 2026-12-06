@@ -59,7 +59,7 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
   }
 
   return (
-    <AuthCard title="Sign in" subtitle="Use your Pressiqa admin account.">
+    <AuthCard title="Sign in" subtitle="Use your Shehriqa admin account.">
       {notice && (
         <Notice tone="info" className="mb-4">
           {notice}

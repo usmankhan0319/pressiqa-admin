@@ -1,5 +1,5 @@
 /**
- * Typed same-origin client for the Pressiqa REST API (v1).
+ * Typed same-origin client for the Shehriqa REST API (v1).
  * Unwraps the `{data, meta}` envelope, throws `ApiError` for `{error:{code,message,details}}`
  * and sends the browser to the login page when the session is gone (401).
  */

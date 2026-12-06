@@ -9,7 +9,7 @@ import { siteHref } from "./site-url";
 import type { ContentStatus, StatValue } from "./types";
 import { Button, Card, cx, Field, Notice, SelectInput, TextArea, TextInput } from "./ui";
 
-const SITE_ORIGIN = "https://pressiqa.com";
+const SITE_ORIGIN = "https://shehriqa.com";
 
 /* ── slug ───────────────────────────── */
 
@@ -138,9 +138,9 @@ export function SeoPanel({
           <p className="a-label">Google preview</p>
           <div className="rounded-md border border-line bg-[#0b0e14] p-4" aria-label="Search result preview">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-7 place-items-center rounded-full bg-white/10 font-display text-[14px] text-gold">P</span>
+              <span className="grid size-7 place-items-center rounded-full bg-white/10 font-display text-[14px] text-gold">S</span>
               <div className="min-w-0 leading-tight">
-                <p className="text-[13px] text-[#dadce0]">Pressiqa</p>
+                <p className="text-[13px] text-[#dadce0]">Shehriqa</p>
                 <p className="truncate text-[12px] text-[#bdc1c6]">
                   {SITE_ORIGIN.replace("https://", "")}
                   {crumbs.length ? ` › ${crumbs.join(" › ")}` : ""}
@@ -149,7 +149,7 @@ export function SeoPanel({
             </div>
             <p className="mt-2 line-clamp-1 text-[19px] leading-snug text-[#99c3ff]">
               {shownTitle.length > 60 ? `${shownTitle.slice(0, 58)}…` : shownTitle}
-              {shownTitle.toLowerCase().includes("pressiqa") ? "" : " | Pressiqa"}
+              {shownTitle.toLowerCase().includes("shehriqa") ? "" : " | Shehriqa"}
             </p>
             <p className="mt-1 line-clamp-2 text-[13.5px] leading-[1.55] text-[#bdc1c6]">
               {shownDesc ? (shownDesc.length > 160 ? `${shownDesc.slice(0, 157)}…` : shownDesc) : <span className="italic text-[#8a8f98]">Add a meta description. Google may otherwise pick text from the page.</span>}

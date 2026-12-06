@@ -4,7 +4,7 @@ import { Playfair_Display } from "next/font/google";
 import "./admin.css";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s · Pressiqa Admin" },
+  title: { default: "Admin", template: "%s · Shehriqa Admin" },
   robots: { index: false, follow: false },
 };
 

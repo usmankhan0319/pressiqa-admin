@@ -134,11 +134,11 @@ function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
 
 function Brand({ collapsed }: { collapsed: boolean }) {
   return (
-    <Link href="/admin/" className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line px-4" aria-label="Pressiqa admin home">
-      <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-[color-mix(in_srgb,var(--a-gold)_45%,transparent)] font-display text-[17px] leading-none text-gold">P</span>
+    <Link href="/admin/" className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line px-4" aria-label="Shehriqa admin home">
+      <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-[color-mix(in_srgb,var(--a-gold)_45%,transparent)] font-display text-[17px] leading-none text-gold">S</span>
       {!collapsed && (
         <span className="flex items-baseline gap-2">
-          <span className="font-display text-[20px] leading-none text-fg">Pressiqa</span>
+          <span className="font-display text-[20px] leading-none text-fg">Shehriqa</span>
           <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">CMS</span>
         </span>
       )}

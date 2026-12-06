@@ -72,7 +72,7 @@ export const DEFAULT_ANIMATION: AnimationSettings = {
 
 export const DEFAULT_HEADER: HeaderSettings = {
   logoUrl: null,
-  logoAlt: "Pressiqa",
+  logoAlt: "Shehriqa",
   logoWidth: 132,
   logoHeight: 32,
   showWordmark: true,

@@ -101,7 +101,7 @@ const NORMALIZE: { [K in Key]: (v: unknown) => Values[K] } = {
   },
   seo: (v) => {
     const o = obj(v);
-    return { defaultTitle: s(o.defaultTitle), titleTemplate: s(o.titleTemplate) || "%s | Pressiqa", defaultDescription: ns(o.defaultDescription), ogImage: ns(o.ogImage) };
+    return { defaultTitle: s(o.defaultTitle), titleTemplate: s(o.titleTemplate) || "%s | Shehriqa", defaultDescription: ns(o.defaultDescription), ogImage: ns(o.ogImage) };
   },
   analytics: (v) => {
     const o = obj(v);

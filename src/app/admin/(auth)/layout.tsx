@@ -14,7 +14,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <span className="mb-4 grid size-10 place-items-center rounded-md border border-[color-mix(in_srgb,var(--a-gold)_45%,transparent)] font-display text-[24px] leading-none text-gold">
               P
             </span>
-            <p className="font-display text-[28px] leading-none text-fg">Pressiqa</p>
+            <p className="font-display text-[28px] leading-none text-fg">Shehriqa</p>
             <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Content &amp; Leads Admin</p>
           </div>
           {children}
