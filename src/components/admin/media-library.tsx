@@ -409,9 +409,7 @@ const USAGE_LINK: Record<string, (id: string) => string> = {
   blog_post: (id) => `/admin/blog/${id}/`,
   testimonial: (id) => `/admin/testimonials/${id}/`,
   faq: (id) => `/admin/faqs/${id}/`,
-  theme: () => "/admin/theme/",
   setting: () => "/admin/settings/",
-  site_chrome: () => "/admin/appearance/header-footer/",
   form: (id) => `/admin/forms/${id}/`,
 };
 

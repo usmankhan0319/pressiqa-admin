@@ -46,14 +46,6 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "Appearance",
-    items: [
-      { href: "/admin/theme/", label: "Theme Studio", icon: "palette", perm: "theme.view" },
-      { href: "/admin/appearance/header-footer/", label: "Header & Footer", icon: "layout", perm: "theme.view" },
-      { href: "/admin/appearance/animation/", label: "Animation", icon: "sparkle", perm: "theme.view" },
-    ],
-  },
-  {
     label: "Admin",
     items: [
       { href: "/admin/users/", label: "Users", icon: "users", perm: "users.manage" },
@@ -84,10 +76,6 @@ const CRUMB_LABELS: Record<string, string> = {
   account: "Account",
   new: "New",
   builder: "Page Builder",
-  theme: "Theme Studio",
-  appearance: "Appearance",
-  "header-footer": "Header & Footer",
-  animation: "Animation",
   forms: "Forms",
   submissions: "Submissions",
   roles: "Roles & Permissions",
